@@ -1,0 +1,11 @@
+# Use together with compose.yaml; retains its RAM, context, admission and ports.
+services:
+  sglang:
+    image: dgxspark/inkling-2-mini-sglang:0.3.0-optimized
+    build:
+      dockerfile: Dockerfile.optimized
+    volumes:
+      - optimized-cache:/root/.cache/inkling-optimized
+
+volumes:
+  optimized-cache:

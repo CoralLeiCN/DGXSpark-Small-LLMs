@@ -1,0 +1,25 @@
+# syntax=docker/dockerfile:1.7
+ARG BASE_IMAGE=lmsysorg/sglang:inkling-2-mini@sha256:efac853b46811ccb760545b7b29e7119bdf907537ccf6e863fac3011fe8b98de
+FROM ${BASE_IMAGE} AS overlay-source
+ARG OPTIMIZED_RECIPE_REVISION=5b42d3f52d9a0f4fbcb24f09e56c3268e17eb559
+RUN git init /tmp/optimized-recipe \
+    && git -C /tmp/optimized-recipe remote add origin https://github.com/knapcio/Inkling-2-Mini-1x-DGX-Spark.git \
+    && git -C /tmp/optimized-recipe sparse-checkout init --cone \
+    && git -C /tmp/optimized-recipe sparse-checkout set overlay \
+    && git -C /tmp/optimized-recipe fetch --depth 1 --filter=blob:none origin "${OPTIMIZED_RECIPE_REVISION}" \
+    && git -C /tmp/optimized-recipe checkout --detach FETCH_HEAD \
+    && test "$(git -C /tmp/optimized-recipe rev-parse HEAD)" = "${OPTIMIZED_RECIPE_REVISION}" \
+    && cp /tmp/optimized-recipe/LICENSE /tmp/optimized-recipe/overlay/UPSTREAM-LICENSE \
+    && cp /tmp/optimized-recipe/NOTICE /tmp/optimized-recipe/overlay/UPSTREAM-NOTICE \
+    && printf '%s\n' "${OPTIMIZED_RECIPE_REVISION}" > /tmp/optimized-recipe/overlay/UPSTREAM-REVISION
+
+FROM ${BASE_IMAGE}
+ENV HF_HOME=/root/.cache/huggingface \
+    CUDA_HOME=/usr/local/cuda \
+    MAX_JOBS=4
+WORKDIR /opt/dgxspark
+COPY --from=overlay-source /tmp/optimized-recipe/overlay /opt/inkling-overlay
+COPY start.sh start-optimized.sh /opt/dgxspark/
+RUN chmod 0755 /opt/dgxspark/start.sh /opt/dgxspark/start-optimized.sh
+EXPOSE 30000
+ENTRYPOINT ["/opt/dgxspark/start-optimized.sh"]

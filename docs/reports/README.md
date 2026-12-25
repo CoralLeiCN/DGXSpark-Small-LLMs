@@ -13,6 +13,9 @@ remain in the external artifact directories linked from each report.
 
 | Date | Model | Engine | Hardware | Final report |
 | --- | --- | --- | --- | --- |
+| 2026-11-22 | Inkling 2 Mini | SGLang | DGX Spark | [Optimized DSpark on matched AIPerf settings](inkling-2-mini/sglang/dgx-spark/2026-11-22-optimized-dspark.md) |
+| 2026-11-22 | Inkling 2 Mini | SGLang | DGX Spark | [DSpark versus native decoding](inkling-2-mini/sglang/dgx-spark/2026-11-22-dspark-comparison.md) |
+| 2026-11-22 | Inkling 2 Mini | SGLang | DGX Spark | [AIPerf uncached concurrency baseline](inkling-2-mini/sglang/dgx-spark/2026-11-22-aiperf-baseline.md) |
 | 2026-09-27 | Qwen3.8 27B NVFP4 | SGLang | DGX Spark | [MTP=2 performance and hardware utilization](qwen3.8-27b-nvfp4/sglang/dgx-spark/2026-09-27-mtp2-hardware-utilization.md) |
 
 ## Research and proposed follow-ups

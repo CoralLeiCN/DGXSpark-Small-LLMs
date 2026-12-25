@@ -24,6 +24,14 @@ The Codex app local environment is defined in
 `.codex/environments/environment.toml`. New worktrees install the host-side
 development dependencies with `uv` automatically.
 
+## Inkling 2 Mini
+
+An experimental SGLang pack for
+[`thinkingmachines/Inkling-2-Mini`](https://huggingface.co/thinkingmachines/Inkling-2-Mini)
+targets DGX Spark with the dedicated Inkling runtime, text/image input, and
+conservative memory settings. See the [model recipe](models/inkling-2-mini/README.md)
+for launch commands, the total host RAM constraint, and qualification results.
+
 ## NVIDIA Nemotron 3 Nano NVFP4
 
 The first recipe serves
