@@ -1,0 +1,60 @@
+name: dgxspark-inkling-2-mini
+
+services:
+  sglang:
+    image: dgxspark/inkling-2-mini-sglang:0.2.0
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: Dockerfile
+      pull: false
+      args:
+        BASE_IMAGE: ${SGLANG_BASE_IMAGE:-lmsysorg/sglang:inkling-2-mini@sha256:efac853b46811ccb760545b7b29e7119bdf907537ccf6e863fac3011fe8b98de}
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+      MODEL_ID: thinkingmachines/Inkling-2-Mini
+      MODEL_REVISION: b85c3cfa615fc413cc9af3379f491b963f3b586a
+      SERVED_MODEL_NAME: inkling-2-mini
+      CONTEXT_LENGTH: ${CONTEXT_LENGTH:-32768}
+      MEM_FRACTION_STATIC: ${MEM_FRACTION_STATIC:-0.45}
+      MAX_RUNNING_REQUESTS: ${MAX_RUNNING_REQUESTS:-4}
+      ENABLE_DSPARK: ${ENABLE_DSPARK:-1}
+      MAX_JOBS: "4"
+      SGLANG_EXTRA_ARGS: ${SGLANG_EXTRA_ARGS:-}
+      INFERPACK_ENABLE_METRICS: ${INFERPACK_ENABLE_METRICS:-0}
+    ports:
+      - "127.0.0.1:${SGLANG_PORT:-30000}:30000"
+    volumes:
+      - ${HF_CACHE_DIR:-${HOME}/.cache/huggingface}:/root/.cache/huggingface
+      - sglang-cache:/root/.cache/sglang
+      - flashinfer-cache:/root/.cache/flashinfer
+      - triton-cache:/root/.triton
+    ipc: host
+    shm_size: 8gb
+    # GB10 shares CPU/GPU RAM. This cgroup cap complements, but does not replace,
+    # host MemAvailable monitoring: CUDA allocations may escape cgroup accounting.
+    mem_limit: 80g
+    memswap_limit: 80g
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, http://127.0.0.1:30000/health]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 90m
+    restart: "no"
+
+volumes:
+  sglang-cache:
+  flashinfer-cache:
+  triton-cache:

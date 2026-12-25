@@ -1,0 +1,27 @@
+id: inkling-2-mini
+name: Inkling 2 Mini
+provider: thinkingmachines
+modalities: [text, image]
+
+model:
+  source: huggingface
+  repo: thinkingmachines/Inkling-2-Mini
+  served_name: inkling-2-mini
+
+engines:
+  sglang:
+    targets:
+      dgx-spark:
+        status: experimental
+        image: dgxspark/inkling-2-mini-sglang:0.2.0
+        base_image: lmsysorg/sglang:inkling-2-mini@sha256:efac853b46811ccb760545b7b29e7119bdf907537ccf6e863fac3011fe8b98de
+        base_image_env: SGLANG_BASE_IMAGE
+        compose: sglang/targets/dgx-spark/compose.yaml
+        port: 30000
+        host:
+          architectures: [aarch64, arm64]
+
+validation:
+  endpoint: /v1/chat/completions
+  prompt: "Reply with exactly this text and nothing else: DGX Spark Inkling ready"
+  max_tokens: 1024
