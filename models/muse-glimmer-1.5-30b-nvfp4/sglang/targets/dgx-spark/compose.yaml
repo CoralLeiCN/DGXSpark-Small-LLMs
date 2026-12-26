@@ -1,0 +1,37 @@
+name: dgxspark-muse-glimmer-1-5-30b-nvfp4
+
+services:
+  sglang:
+    image: dgxspark/muse-glimmer-1.5-30b-nvfp4-sglang:0.1.0
+    pull_policy: never
+    build:
+      context: .
+      pull: false
+    init: true
+    environment:
+      HF_HUB_OFFLINE: "1"
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+      MAX_JOBS: "4"
+      MAX_RUNNING_REQUESTS: ${MAX_RUNNING_REQUESTS:-64}
+      MAX_TOTAL_TOKENS: ${MAX_TOTAL_TOKENS:-65536}
+      INFERPACK_ENABLE_METRICS: ${INFERPACK_ENABLE_METRICS:-1}
+      SGLANG_EXTRA_ARGS: ${SGLANG_EXTRA_ARGS:-}
+    ports:
+      - "127.0.0.1:${SGLANG_PORT:-30000}:30000"
+    volumes:
+      - type: bind
+        source: ${HF_CACHE_DIR:-${HOME}/.cache/huggingface}/hub/models--meta-models--Muse-Glimmer-1.5-30B-NVFP4
+        target: /model-cache
+        read_only: true
+        bind:
+          create_host_path: false
+    gpus: all
+    ipc: host
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, http://127.0.0.1:30000/health]
+      interval: 30s
+      timeout: 10s
+      start_period: 25m

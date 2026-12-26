@@ -24,6 +24,13 @@ The Codex app local environment is defined in
 `.codex/environments/environment.toml`. New worktrees install the host-side
 development dependencies with `uv` automatically.
 
+## Muse Glimmer 1.5 30B NVFP4
+
+The experimental [Muse SGLang pack](models/muse-glimmer-1.5-30b-nvfp4/README.md)
+uses a locally prepared DGX Spark runtime and cached weights. The
+[concurrency report](docs/reports/muse-glimmer-1.5-30b-nvfp4/sglang/dgx-spark/2026-12-26-muse-concurrency.md)
+compares the slowest stream, first-token wait and total throughput.
+
 ## Inkling 2 Mini
 
 An experimental SGLang pack for
