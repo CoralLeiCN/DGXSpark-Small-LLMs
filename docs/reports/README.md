@@ -13,6 +13,7 @@ remain in the external artifact directories linked from each report.
 
 | Date | Model | Engine | Hardware | Final report |
 | --- | --- | --- | --- | --- |
+| 2026-12-26 | Muse Glimmer 1.5 30B NVFP4 | SGLang | DGX Spark | [Concurrency, admission and per-user decode rates](muse-glimmer-1.5-30b-nvfp4/sglang/dgx-spark/2026-12-26-muse-concurrency.md) |
 | 2026-11-22 | Inkling 2 Mini | SGLang | DGX Spark | [Optimized DSpark on matched AIPerf settings](inkling-2-mini/sglang/dgx-spark/2026-11-22-optimized-dspark.md) |
 | 2026-11-22 | Inkling 2 Mini | SGLang | DGX Spark | [DSpark versus native decoding](inkling-2-mini/sglang/dgx-spark/2026-11-22-dspark-comparison.md) |
 | 2026-11-22 | Inkling 2 Mini | SGLang | DGX Spark | [AIPerf uncached concurrency baseline](inkling-2-mini/sglang/dgx-spark/2026-11-22-aiperf-baseline.md) |
